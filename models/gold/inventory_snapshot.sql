@@ -14,7 +14,7 @@ with base as (
         on_hand_qty,
         on_order_qty,
         ingested_at
-    from {{ ref('inventory_snapshots_staging') }}
+    from {{ ref('inventory_snapshots_silver') }}
     {% if is_incremental() %}
     where ingested_at > (select coalesce(max(ingested_at), to_timestamp('1900-01-01')) from {{ this }})
     {% endif %}
@@ -46,4 +46,5 @@ with base as (
         on ds.store_id = b.store_id
 )
 select * from dimmed
+
 

@@ -1,6 +1,6 @@
 {{ config(
     materialized='incremental',
-    alias='fact_store_daily_metrics',
+    alias='store_daily_metrics',
     unique_key=['order_date','store_id'],
     incremental_strategy='merge',
     tags=['gold']
@@ -47,3 +47,4 @@ select
     current_timestamp() as refreshed_at
 from aggregated a
 left join {{ ref('dim_stores') }} ds on ds.store_id = a.store_id
+

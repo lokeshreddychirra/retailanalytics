@@ -32,7 +32,7 @@ with orders as (
     select
         promotion_id,
         discount_pct
-    from {{ ref('promotions_staging') }}
+    from {{ ref('promotions_silver') }}
 )
 select
     oi.order_item_id,
@@ -51,5 +51,6 @@ select
 from order_items oi
 join orders o on o.order_id = oi.order_id
 left join promotions p on p.promotion_id = o.promotion_id
+
 
 

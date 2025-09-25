@@ -15,7 +15,7 @@ with source as (
         state,
         opened_date,
         ingested_at
-    from {{ ref('stores_staging') }}
+    from {{ ref('stores_silver') }}
     {% if is_incremental() %}
     where ingested_at > (select coalesce(max(ingested_at), to_timestamp('1900-01-01')) from {{ this }})
     {% endif %}
@@ -35,4 +35,5 @@ select
     end as operating_zone,
     ingested_at
 from source
+
 

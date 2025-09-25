@@ -22,7 +22,7 @@ with source as (
             when loyalty_tier = 'SILVER' then 'Growth'
             else 'Emerging'
         end as customer_segment
-    from {{ ref('customers_staging') }}
+    from {{ ref('customers_silver') }}
 ), prepared as (
     select
         customer_id,
@@ -109,4 +109,5 @@ select
     record_hash
 from prepared
 {% endif %}
+
 

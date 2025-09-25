@@ -1,6 +1,6 @@
 {{ config(
     materialized='incremental',
-    alias='fact_category_daily_performance',
+    alias='category_daily_performance',
     unique_key=['order_date','product_category'],
     incremental_strategy='merge',
     tags=['gold']
@@ -51,3 +51,4 @@ with base as (
     group by 1,2
 )
 select * from aggregated
+

@@ -10,7 +10,7 @@ with category_promos as (
     select
         applicable_category as category,
         max(discount_pct) as max_discount_pct
-    from {{ ref('promotions_staging') }}
+    from {{ ref('promotions_silver') }}
     group by 1
 ), source as (
     select
@@ -25,7 +25,7 @@ with category_promos as (
         coalesce(cp.max_discount_pct, 0) as max_category_discount_pct,
         p.unit_price - p.cost as unit_margin,
         case when p.unit_price = 0 then null else (p.unit_price - p.cost) / p.unit_price end as margin_pct
-    from {{ ref('products_staging') }} p
+    from {{ ref('products_silver') }} p
     left join category_promos cp on cp.category = p.category
 ), prepared as (
     select
@@ -117,4 +117,5 @@ select
     record_hash
 from prepared
 {% endif %}
+
 

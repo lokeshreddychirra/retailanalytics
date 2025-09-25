@@ -21,7 +21,7 @@ with base as (
         gross_item_sales,
         applied_discount_pct,
         ingested_at
-    from {{ ref('sales_order_items_staging') }}
+    from {{ ref('sales_order_items_silver') }}
     {% if is_incremental() %}
     where ingested_at > (select coalesce(max(ingested_at), to_timestamp('1900-01-01')) from {{ this }})
     {% endif %}
@@ -60,4 +60,5 @@ with base as (
         on ds.store_id = c.store_id
 )
 select * from dimmed
+
 

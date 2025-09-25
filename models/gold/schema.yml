@@ -67,7 +67,7 @@ models:
         tests:
           - not_null
 
-  - name: fact_store_daily_metrics
+  - name: store_daily_metrics
     description: "Gold layer incremental fact view of daily performance by store derived from the sales fact."
     columns:
       - name: order_date
@@ -77,7 +77,7 @@ models:
         tests:
           - not_null
 
-  - name: fact_category_daily_performance
+  - name: category_daily_performance
     description: "Gold layer incremental fact view summarizing category performance by day."
     columns:
       - name: order_date
@@ -86,3 +86,4 @@ models:
       - name: product_category
         tests:
           - not_null
+
