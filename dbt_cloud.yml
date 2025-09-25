@@ -1,0 +1,14 @@
+version: "1"
+context:
+  active-host: "au792.us1.dbt.com"
+  active-project: "70471823500781"
+projects:
+  - project-name: "RetailAnalytics"
+    project-id: "70471823500781"
+    account-name: "IFUSION INC"
+    account-id: "70471823488680"
+    account-host: "au792.us1.dbt.com"
+    token-name: "cloud-cli-a3a6"
+    token-value: "dbtu_NQ80tZ8JIqINt-H3fze9NqCf1IeLfdnZAUuR1quR92aW7rVNMI"
+
+
