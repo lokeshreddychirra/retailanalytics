@@ -1,0 +1,30 @@
+﻿default:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      threads: 16
+      account: jxa14362.east-us-2.azure
+      user: clokeshreddy
+      database: devcatalog
+      warehouse: compute_wh
+      schema: bronze
+      password: Password143143
+    qa:
+      type: snowflake
+      threads: 16
+      account: jxa14362.east-us-2.azure
+      user: clokeshreddy
+      database: qacatalog
+      warehouse: compute_wh
+      schema: bronze
+      password: Password143143
+    prod:
+      type: snowflake
+      threads: 16
+      account: jxa14362.east-us-2.azure
+      user: clokeshreddy
+      database: prodcatalog
+      warehouse: compute_wh
+      schema: bronze
+      password: Password143143
