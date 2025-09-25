@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: customers
+    description: "Bronze layer canonicalized customer records sourced from raw seed files."
+    columns:
+      - name: customer_id
+        description: "Unique identifier for the customer."
+        tests:
+          - not_null
+          - unique
+      - name: email
+        description: "Customer email address normalized to lowercase."
+        tests:
+          - not_null
+
+  - name: products
+    description: "Bronze layer product catalog with standardized numeric fields."
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+      - name: is_active
+        description: "Indicator showing whether the product is currently sellable."
+
+  - name: stores
+    description: "Bronze layer list of physical stores and their metadata."
+    columns:
+      - name: store_id
+        tests:
+          - not_null
+          - unique
+
+  - name: orders
+    description: "Bronze layer representation of customer orders."
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+
+  - name: order_items
+    description: "Bronze layer individual line items associated with orders."
+    columns:
+      - name: order_item_id
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        tests:
+          - not_null
+
+  - name: promotions
+    description: "Bronze layer promotions applied to orders."
+    columns:
+      - name: promotion_id
+        tests:
+          - not_null
+          - unique
+
+  - name: inventory_snapshots
+    description: "Bronze layer periodic inventory counts by store and product."
+    columns:
+      - name: snapshot_id
+        tests:
+          - not_null
+          - unique
+

@@ -1,0 +1,9 @@
+﻿order_id,customer_id,store_id,order_date,promotion_id,order_status
+5001,1,1,2024-01-05,P100,completed
+5002,2,2,2024-01-07,,completed
+5003,3,3,2024-01-09,P100,completed
+5004,4,4,2024-01-11,,cancelled
+5005,5,2,2024-02-18,P103,completed
+5006,6,5,2024-02-20,,completed
+5007,1,1,2024-03-03,P103,completed
+5008,2,4,2024-03-15,P103,completed

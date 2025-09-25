@@ -1,0 +1,5 @@
+﻿promotion_id,promotion_name,start_date,end_date,discount_pct,applicable_category
+P100,New Year Kickoff,2024-01-01,2024-01-15,0.15,Electronics
+P101,Summer Refresh,2024-06-01,2024-06-30,0.10,Home
+P102,Holidays Preview,2023-11-10,2023-12-01,0.20,Electronics
+P103,Everyday Essentials,2024-03-15,2024-04-15,0.05,Accessories

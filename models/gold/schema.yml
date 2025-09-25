@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Gold layer SCD Type 2 customer dimension tracking loyalty and segmentation changes over time."
+    columns:
+      - name: customer_sk
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+      - name: effective_start
+        description: "Timestamp when this version of the customer record became effective."
+      - name: effective_end
+        description: "Timestamp when this version was superseded (null when current)."
+
+  - name: dim_products
+    description: "Gold layer SCD Type 2 product dimension capturing pricing and discount context."
+    columns:
+      - name: product_sk
+        tests:
+          - not_null
+          - unique
+      - name: product_id
+        tests:
+          - not_null
+      - name: effective_start
+        description: "Timestamp when this version of the product record became effective."
+
+  - name: dim_stores
+    description: "Gold layer Type 1 store dimension with derived operating attributes."
+    columns:
+      - name: store_sk
+        tests:
+          - not_null
+          - unique
+      - name: store_id
+        tests:
+          - not_null
+          - unique
+
+  - name: sales
+    description: "Gold layer incremental fact table at order item grain capturing revenue, discount, and margin metrics aligned to SCD2 dimensions."
+    columns:
+      - name: order_item_id
+        tests:
+          - not_null
+          - unique
+      - name: order_date
+        tests:
+          - not_null
+      - name: customer_sk
+        description: "Surrogate key referencing dim_customers for the effective customer version."
+
+  - name: inventory_snapshot
+    description: "Gold layer incremental fact table of inventory positions with value and status calculations."
+    columns:
+      - name: store_id
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+      - name: snapshot_date
+        tests:
+          - not_null
+
+  - name: fact_store_daily_metrics
+    description: "Gold layer incremental fact view of daily performance by store derived from the sales fact."
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+      - name: store_id
+        tests:
+          - not_null
+
+  - name: fact_category_daily_performance
+    description: "Gold layer incremental fact view summarizing category performance by day."
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+      - name: product_category
+        tests:
+          - not_null

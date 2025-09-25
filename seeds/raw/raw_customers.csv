@@ -1,0 +1,7 @@
+﻿customer_id,first_name,last_name,email,phone,loyalty_tier,signup_date
+1,Alex,Johnson,alex.johnson@example.com,555-0101,Gold,2023-01-15
+2,Bianca,Martinez,bianca.martinez@example.com,555-0102,Silver,2023-03-22
+3,Chen,Li,chen.li@example.com,555-0103,Gold,2022-11-03
+4,Darius,Miller,darius.miller@example.com,555-0104,Bronze,2023-07-09
+5,Elena,Garcia,elena.garcia@example.com,555-0105,Silver,2023-05-14
+6,Fatima,Khan,fatima.khan@example.com,555-0106,Gold,2022-09-28
