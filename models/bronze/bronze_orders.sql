@@ -12,5 +12,5 @@ select
     nullif(trim(promotion_id), '') as promotion_id,
     lower(trim(order_status)) as order_status,
     current_timestamp() as ingested_at,
-    'seed.raw_orders' as data_source
-from {{ ref('raw_orders') }}
+    'seed.orders' as data_source
+from {{ ref('orders') }}

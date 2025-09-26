@@ -18,7 +18,7 @@ clean-targets:
 
 seeds:
   retailanalytics:
-    +schema: bronze
+    +schema: raw
 
 models:
   retailanalytics:
@@ -34,3 +34,5 @@ models:
       +materialized: view
       +schema: gold
       +tags: [gold]
+
+

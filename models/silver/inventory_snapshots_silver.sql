@@ -14,7 +14,7 @@ with source as (
         on_hand_qty,
         on_order_qty,
         ingested_at
-    from {{ ref('inventory_snapshots') }}
+    from {{ ref('bronze_inventory_snapshots') }}
     {% if is_incremental() %}
     where ingested_at > (select coalesce(max(ingested_at), to_timestamp('1900-01-01')) from {{ this }})
     {% endif %}
@@ -36,4 +36,3 @@ select
     ingested_at
 from ranked
 where row_num = 1
-

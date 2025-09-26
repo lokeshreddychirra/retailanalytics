@@ -12,5 +12,5 @@ select
     cast(discount_pct as number(5,4)) as discount_pct,
     initcap(trim(applicable_category)) as applicable_category,
     current_timestamp() as ingested_at,
-    'seed.raw_promotions' as data_source
-from {{ ref('raw_promotions') }}
+    'seed.promotions' as data_source
+from {{ ref('promotions') }}

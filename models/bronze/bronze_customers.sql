@@ -13,5 +13,5 @@ select
     upper(trim(loyalty_tier)) as loyalty_tier,
     to_date(signup_date) as signup_date,
     current_timestamp() as ingested_at,
-    'seed.raw_customers' as data_source
-from {{ ref('raw_customers') }}
+    'seed.customers' as data_source
+from {{ ref('customers') }}

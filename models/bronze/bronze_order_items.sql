@@ -11,5 +11,5 @@ select
     cast(quantity as number) as quantity,
     cast(unit_price as number(10,2)) as unit_price,
     current_timestamp() as ingested_at,
-    'seed.raw_order_items' as data_source
-from {{ ref('raw_order_items') }}
+    'seed.order_items' as data_source
+from {{ ref('order_items') }}

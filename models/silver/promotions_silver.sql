@@ -15,7 +15,7 @@ with source as (
         discount_pct,
         applicable_category,
         ingested_at
-    from {{ ref('promotions') }}
+    from {{ ref('bronze_promotions') }}
     {% if is_incremental() %}
     where ingested_at > (select coalesce(max(ingested_at), to_timestamp('1900-01-01')) from {{ this }})
     {% endif %}
@@ -35,4 +35,3 @@ select
     ingested_at
 from ranked
 where row_num = 1
-

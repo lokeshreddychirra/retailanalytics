@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: customers
+  - name: bronze_customers
     description: "Bronze layer canonicalized customer records sourced from raw seed files."
     columns:
       - name: customer_id
@@ -14,7 +14,7 @@ models:
         tests:
           - not_null
 
-  - name: products
+  - name: bronze_products
     description: "Bronze layer product catalog with standardized numeric fields."
     columns:
       - name: product_id
@@ -24,7 +24,7 @@ models:
       - name: is_active
         description: "Indicator showing whether the product is currently sellable."
 
-  - name: stores
+  - name: bronze_stores
     description: "Bronze layer list of physical stores and their metadata."
     columns:
       - name: store_id
@@ -32,7 +32,7 @@ models:
           - not_null
           - unique
 
-  - name: orders
+  - name: bronze_orders
     description: "Bronze layer representation of customer orders."
     columns:
       - name: order_id
@@ -43,7 +43,7 @@ models:
         tests:
           - not_null
 
-  - name: order_items
+  - name: bronze_order_items
     description: "Bronze layer individual line items associated with orders."
     columns:
       - name: order_item_id
@@ -54,7 +54,7 @@ models:
         tests:
           - not_null
 
-  - name: promotions
+  - name: bronze_promotions
     description: "Bronze layer promotions applied to orders."
     columns:
       - name: promotion_id
@@ -62,11 +62,12 @@ models:
           - not_null
           - unique
 
-  - name: inventory_snapshots
+  - name: bronze_inventory_snapshots
     description: "Bronze layer periodic inventory counts by store and product."
     columns:
       - name: snapshot_id
         tests:
           - not_null
           - unique
+
 

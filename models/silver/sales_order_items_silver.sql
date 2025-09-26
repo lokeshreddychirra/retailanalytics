@@ -15,7 +15,7 @@ with orders as (
         promotion_id,
         order_status,
         ingested_at
-    from {{ ref('orders') }}
+    from {{ ref('bronze_orders') }}
 ), order_items as (
     select
         order_item_id,
@@ -24,7 +24,7 @@ with orders as (
         quantity,
         unit_price,
         ingested_at
-    from {{ ref('order_items') }}
+    from {{ ref('bronze_order_items') }}
     {% if is_incremental() %}
     where ingested_at > (select coalesce(max(ingested_at), to_timestamp('1900-01-01')) from {{ this }})
     {% endif %}
@@ -51,6 +51,3 @@ select
 from order_items oi
 join orders o on o.order_id = oi.order_id
 left join promotions p on p.promotion_id = o.promotion_id
-
-
-

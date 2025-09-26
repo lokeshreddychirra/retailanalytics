@@ -12,5 +12,5 @@ select
     upper(trim(state)) as state,
     to_date(opened_date) as opened_date,
     current_timestamp() as ingested_at,
-    'seed.raw_stores' as data_source
-from {{ ref('raw_stores') }}
+    'seed.stores' as data_source
+from {{ ref('stores') }}

@@ -1,16 +1,16 @@
-﻿# Retail Analytics Medallion Demo
+# Retail Analytics Medallion Demo
 
 This dbt project demonstrates a retail-focused medallion architecture targeting Snowflake with bronze (landing), silver (conformed incrementals), and gold (dimensional) layers. It ships with sample seed data and staged models that evolve raw data into SCD Type 2 dimensions and incremental fact tables.
 
 ## Sample data domains
 Seven seed tables located under `seeds/raw` mimic a lightweight retail dataset:
-- `raw_customers`: shopper contact and loyalty attributes
-- `raw_products`: product catalog with list price and cost
-- `raw_stores`: store network with geography
-- `raw_promotions`: campaign calendar with category discounts
-- `raw_orders`: header-level sales orders and promotion usage
-- `raw_order_items`: line items for each order
-- `raw_inventory_snapshots`: periodic store/product inventory balances
+- `customers`: shopper contact and loyalty attributes
+- `products`: product catalog with list price and cost
+- `stores`: store network with geography
+- `promotions`: campaign calendar with category discounts
+- `orders`: header-level sales orders and promotion usage
+- `order_items`: line items for each order
+- `inventory_snapshots`: periodic store/product inventory balances
 
 ## Layered model breakdown
 - **Bronze** (`models/bronze` -> schema `BRONZE`): Canonicalizes the raw seeds, casting types, enforcing naming conventions, and stamping ingestion metadata. Final tables are named by entity (e.g., `BRONZE.CUSTOMERS`).
@@ -48,6 +48,8 @@ dbt run-operation cleanup_old_schemas
 - Swap the CSV seeds for external sources (S3, Snowpipe, etc.) via dbt sources.
 - Introduce incremental strategies in bronze once fed by streaming or CDC data sources.
 - Add further SCD2 dimensions (e.g., promotions, stores) and extend gold facts for customer lifetime value or promotion lift analyses.
+
+
 
 
 

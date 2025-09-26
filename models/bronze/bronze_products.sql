@@ -13,5 +13,5 @@ select
     cast(cost as number(10,2)) as cost,
     cast(active as boolean) as is_active,
     current_timestamp() as ingested_at,
-    'seed.raw_products' as data_source
-from {{ ref('raw_products') }}
+    'seed.products' as data_source
+from {{ ref('products') }}
