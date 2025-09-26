@@ -1,9 +1,15 @@
+{% set category_fallback_raw = var('category_fallback_label', 'Unknown') %}
+{% set category_fallback_sql = "'" ~ (category_fallback_raw | replace("'", "''")) ~ "'" %}
+
 {{ config(
     materialized='incremental',
     alias='category_daily_performance',
     unique_key=['order_date','product_category'],
     incremental_strategy='merge',
-    tags=['gold']
+    tags=['gold'],
+    post_hook=[
+        "update {{ this }} set product_category = " ~ category_fallback_sql ~ " where product_category is null"
+    ]
 ) }}
 
 with base as (
@@ -24,7 +30,7 @@ with base as (
 ), enriched as (
     select
         b.order_date,
-        coalesce(dp.category, var('category_fallback_label', 'Unknown')) as product_category,
+        coalesce(dp.category, {{ category_fallback_sql }}) as product_category,
         b.net_item_sales,
         b.discount_amount,
         b.total_cost,
@@ -51,4 +57,3 @@ with base as (
     group by 1,2
 )
 select * from aggregated
-
