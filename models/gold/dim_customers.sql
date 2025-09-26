@@ -39,36 +39,36 @@ with source as (
     from source
 )
 {% if is_incremental() %}
-, current as (
+, current_snapshot as (
     select *
     from {{ this }}
     where is_current = true
 ), changes as (
     select
         p.*,
-        current.record_hash as existing_hash,
-        current.effective_start as existing_start
+        current_snapshot.record_hash as existing_hash,
+        current_snapshot.effective_start as existing_start
     from prepared p
-    left join current on current.customer_id = p.customer_id
-    where current.record_hash is null or current.record_hash <> p.record_hash
+    left join current_snapshot on current_snapshot.customer_id = p.customer_id
+    where current_snapshot.record_hash is null or current_snapshot.record_hash <> p.record_hash
 ), close_out as (
     select
-        current.customer_sk,
-        current.customer_id,
-        current.first_name,
-        current.last_name,
-        current.full_name,
-        current.email,
-        current.phone,
-        current.loyalty_tier,
-        current.customer_segment,
-        current.signup_date,
-        current.effective_start,
+        current_snapshot.customer_sk,
+        current_snapshot.customer_id,
+        current_snapshot.first_name,
+        current_snapshot.last_name,
+        current_snapshot.full_name,
+        current_snapshot.email,
+        current_snapshot.phone,
+        current_snapshot.loyalty_tier,
+        current_snapshot.customer_segment,
+        current_snapshot.signup_date,
+        current_snapshot.effective_start,
         changes.ingested_ts as effective_end,
         false as is_current,
-        current.record_hash
-    from current
-    join changes on changes.customer_id = current.customer_id
+        current_snapshot.record_hash
+    from current_snapshot
+    join changes on changes.customer_id = current_snapshot.customer_id
     where changes.existing_hash is not null
 ), new_versions as (
     select

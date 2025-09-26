@@ -24,7 +24,7 @@ with base as (
 ), enriched as (
     select
         b.order_date,
-        dp.category as product_category,
+        coalesce(dp.category, var('category_fallback_label', 'Unknown')) as product_category,
         b.net_item_sales,
         b.discount_amount,
         b.total_cost,

@@ -6,6 +6,36 @@
     tags=['gold']
 ) }}
 
+{% set inventory_database = var('inventory_snapshots_database', target.database) %}
+{% set schema_candidates = [var('inventory_snapshots_schema', 'silver')] %}
+{% if target.schema not in schema_candidates %}
+    {% do schema_candidates.append(target.schema) %}
+{% endif %}
+{% set inventory_relation = namespace(rel=None) %}
+{% for schema_name in schema_candidates %}
+    {% if inventory_relation.rel is none %}
+        {% set inventory_relation.rel = adapter.get_relation(database=inventory_database, schema=schema_name, identifier='inventory_snapshots') %}
+    {% endif %}
+{% endfor %}
+
+{% if inventory_relation.rel is none %}
+select
+    cast(null as number) as store_id,
+    cast(null as varchar) as store_sk,
+    cast(null as number) as product_id,
+    cast(null as varchar) as product_sk,
+    cast(null as date) as snapshot_date,
+    cast(null as number) as on_hand_qty,
+    cast(null as number) as on_order_qty,
+    cast(null as number) as unit_price,
+    cast(null as number) as cost,
+    cast(null as number) as inventory_retail_value,
+    cast(null as number) as inventory_cost_value,
+    cast(null as varchar) as inventory_status,
+    cast(null as timestamp_ntz) as ingested_at
+from (select 1) as empty_source
+where 1 = 0
+{% else %}
 with base as (
     select
         store_id,
@@ -46,5 +76,5 @@ with base as (
         on ds.store_id = b.store_id
 )
 select * from dimmed
-
+{% endif %}
 

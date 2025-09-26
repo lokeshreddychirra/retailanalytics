@@ -44,37 +44,37 @@ with category_promos as (
     from source
 )
 {% if is_incremental() %}
-, current as (
+, current_snapshot as (
     select *
     from {{ this }}
     where is_current = true
 ), changes as (
     select
         p.*,
-        current.record_hash as existing_hash,
-        current.effective_start as existing_start
+        current_snapshot.record_hash as existing_hash,
+        current_snapshot.effective_start as existing_start
     from prepared p
-    left join current on current.product_id = p.product_id
-    where current.record_hash is null or current.record_hash <> p.record_hash
+    left join current_snapshot on current_snapshot.product_id = p.product_id
+    where current_snapshot.record_hash is null or current_snapshot.record_hash <> p.record_hash
 ), close_out as (
     select
-        current.product_sk,
-        current.product_id,
-        current.product_name,
-        current.category,
-        current.brand,
-        current.unit_price,
-        current.cost,
-        current.is_active,
-        current.max_category_discount_pct,
-        current.unit_margin,
-        current.margin_pct,
-        current.effective_start,
+        current_snapshot.product_sk,
+        current_snapshot.product_id,
+        current_snapshot.product_name,
+        current_snapshot.category,
+        current_snapshot.brand,
+        current_snapshot.unit_price,
+        current_snapshot.cost,
+        current_snapshot.is_active,
+        current_snapshot.max_category_discount_pct,
+        current_snapshot.unit_margin,
+        current_snapshot.margin_pct,
+        current_snapshot.effective_start,
         changes.ingested_ts as effective_end,
         false as is_current,
-        current.record_hash
-    from current
-    join changes on changes.product_id = current.product_id
+        current_snapshot.record_hash
+    from current_snapshot
+    join changes on changes.product_id = current_snapshot.product_id
     where changes.existing_hash is not null
 ), new_versions as (
     select
